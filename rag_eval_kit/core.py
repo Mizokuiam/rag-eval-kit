@@ -107,9 +107,9 @@ def evaluate_faithfulness(
         response = llm_client(prompt)
         # Basic parsing, robust checks needed for production
         response_clean = response.strip().upper()
-        if "UNSUPPORTED" in response_clean:
+        if response_clean == "UNSUPPORTED":
             return 0.0
-        elif "SUPPORTED" in response_clean:
+        elif response_clean == "SUPPORTED":
             return 1.0
         else:
             print(f"Warning: Faithfulness LLM response ambiguous: '{response}'")
@@ -133,9 +133,9 @@ def evaluate_relevancy(
         response = llm_client(prompt)
         # Basic parsing
         response_clean = response.strip().upper()
-        if "IRRELEVANT" in response_clean:
+        if response_clean == "IRRELEVANT":
             return 0.0
-        elif "RELEVANT" in response_clean:
+        elif response_clean == "RELEVANT":
             return 1.0
         else:
             print(f"Warning: Relevancy LLM response ambiguous: '{response}'")

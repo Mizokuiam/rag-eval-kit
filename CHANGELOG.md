@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 -
 
 ### Fixed
--
+- Faithfulness and relevancy now require a single verdict. Ambiguous judge responses return None.
 
 ## [0.1.0] - 2024-03-28
 
